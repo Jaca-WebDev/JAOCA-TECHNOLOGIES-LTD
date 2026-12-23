@@ -9,7 +9,7 @@ pnpm build && pnpm start
 ```
 
 - Text you may want to change (domain, contact email, description) is in `site.config.ts`.
-- The logo is a vector redraw in `components/Logo.tsx`; the original artwork is in `reference/`.
+- The logo is a vector redraw in `components/Logo.tsx`. The original artwork is kept on the owner's Mac only (`reference/`, not in git).
 - Products: edit the Products section in `app/page.tsx`. Add a new card when a product is ready.
 - Never add the RC number, phone number or address. See `CLAUDE.md`.
 
