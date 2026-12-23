@@ -1,11 +1,13 @@
 /**
  * Everything the owner may need to change lives here.
- * The site's address: set NEXT_PUBLIC_SITE_URL once the domain is bought. Until then it
- * uses the Vercel production address, or localhost when running on this Mac.
+ * The site's address: https://jaocatech.com in production (NEXT_PUBLIC_SITE_URL overrides it),
+ * the Vercel address on previews, and localhost when running on this Mac.
  */
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3100");
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_ENV === "production" ? "https://jaocatech.com" : undefined) ??
+  (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3100");
 
 export const site = {
   name: "JAOCA TECHNOLOGIES LTD",

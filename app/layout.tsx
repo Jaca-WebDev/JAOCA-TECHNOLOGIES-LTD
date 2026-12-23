@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name}: ideas into working digital products`, template: `%s · ${site.shortName}` },
   description: site.description,
   applicationName: site.shortName,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
