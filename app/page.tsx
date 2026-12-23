@@ -1,5 +1,6 @@
 import { CopyEmail, Magnetic, Nav, Tilt } from "@/components/Interactions";
 import { LogoMark, Wordmark } from "@/components/Logo";
+import { Mark3D } from "@/components/Mark3D";
 import { site } from "@/site.config";
 
 const NAV = [
@@ -85,6 +86,8 @@ export default function Home() {
             <div className="hero-mark" aria-hidden="true">
               <div className="hero-mark-halo" />
               <LogoMark tone="dark" title="" animated className="hero-mark-svg" />
+              <Mark3D />
+              <span className="hero-mark-hint">Drag to turn it</span>
             </div>
           </div>
           <a href="#studio" className="scroll-cue">

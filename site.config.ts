@@ -6,7 +6,7 @@ export const site = {
   name: "JAOCA TECHNOLOGIES LTD",
   shortName: "JAOCA",
   url: "https://www.jaoca.com",
-  email: "jesse@tervori.com",
+  email: "charlesagujesse@gmail.com",
   description:
     "JAOCA TECHNOLOGIES LTD is a Nigerian technology company that turns ideas into working digital products: web and mobile software, online platforms and digital tools.",
   year: 2026,

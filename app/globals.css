@@ -1297,3 +1297,51 @@ main,
   width: 120px;
   margin: 0 auto 8px;
 }
+
+/* ---------- 3D mark (hero) ---------- */
+
+.hero-mark {
+  touch-action: pan-y;
+}
+.mark3d-canvas {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  opacity: 0;
+  transition: opacity 1s var(--ease-out);
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+.hero-mark.gl .mark3d-canvas {
+  opacity: 1;
+}
+.hero-mark.gl .hero-mark-svg {
+  opacity: 0;
+  animation: none;
+}
+.hero-mark.gl {
+  cursor: grab;
+}
+.hero-mark.gl.over {
+  cursor: pointer;
+}
+.hero-mark.gl.held {
+  cursor: grabbing;
+}
+.hero-mark-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(244, 238, 230, 0.45);
+  opacity: 0;
+  transition: opacity 0.6s 1.6s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero-mark.gl .hero-mark-hint {
+  opacity: 1;
+}
