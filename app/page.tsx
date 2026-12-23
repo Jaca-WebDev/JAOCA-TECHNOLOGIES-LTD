@@ -1,4 +1,4 @@
-import { CopyEmail, Magnetic, Nav, Tilt } from "@/components/Interactions";
+import { CopyEmail, Magnetic, Nav } from "@/components/Interactions";
 import { LogoMark, Wordmark } from "@/components/Logo";
 import { Mark3D } from "@/components/Mark3D";
 import { site } from "@/site.config";
@@ -175,14 +175,23 @@ export default function Home() {
             </div>
 
             <div className="products">
-              <Tilt className="product-card" >
-                <article aria-labelledby="tervori-title" data-reveal>
-                  <div className="product-meta">
-                    <span className="pill">Live</span>
-                    <span className="product-kind">Business trust platform</span>
-                  </div>
-                  <h3 id="tervori-title" className="product-name">TERVORI</h3>
-                  <p className="product-body">
+              <article className="tervori-card" aria-labelledby="tervori-title" data-reveal>
+                <img
+                  className="tervori-card-world"
+                  src="/products/tervori-world.webp"
+                  width={1422}
+                  height={941}
+                  alt=""
+                  loading="lazy"
+                />
+                <div className="tervori-card-body">
+                  <p className="tervori-card-kicker">
+                    <span className="pill">Live</span> Our first product
+                  </p>
+                  <h3 id="tervori-title" className="tervori-card-logo">
+                    <img src="/products/tervori-logo.webp" width={1100} height={299} alt="TERVORI" />
+                  </h3>
+                  <p className="tervori-card-text">
                     Search any business by name before you buy from it or pay it, and see what can be confirmed: its CAC
                     registration, whether its website, phone, email and bank account are really its own, verified customer
                     reviews, and scam reports from other users.
@@ -191,40 +200,8 @@ export default function Home() {
                     Visit tervori.com
                     <Arrow />
                   </Magnetic>
-                  <a
-                    className="product-visual"
-                    href="https://www.tervori.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Open the TERVORI home page"
-                  >
-                    <span className="product-shot">
-                      <span className="product-shot-bar" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                        <span>tervori.com</span>
-                      </span>
-                      <img
-                        className="product-shot-world"
-                        src="/products/tervori-world.webp"
-                        width={1422}
-                        height={941}
-                        alt=""
-                        loading="lazy"
-                      />
-                      <img
-                        className="product-shot-logo"
-                        src="/products/tervori-logo.webp"
-                        width={1100}
-                        height={299}
-                        alt="TERVORI home page"
-                        loading="lazy"
-                      />
-                    </span>
-                  </a>
-                </article>
-              </Tilt>
+                </div>
+              </article>
 
               <article className="product-next" data-reveal style={{ "--d": "140ms" } as React.CSSProperties} aria-labelledby="next-title">
                 <span className="product-next-glyph" aria-hidden="true">
