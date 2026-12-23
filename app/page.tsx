@@ -191,28 +191,38 @@ export default function Home() {
                     Visit tervori.com
                     <Arrow />
                   </Magnetic>
-                  <figure className="product-visual" aria-hidden="true">
-                    <div className="mock">
-                      <div className="mock-search">
-                        <span className="mock-search-icon" />
-                        <span className="mock-search-text">Search a business by name</span>
-                      </div>
-                      <ul className="mock-badges">
-                        {["Registered with CAC", "Controls its website", "Email verified", "Bank account in its name"].map(
-                          (label, i) => (
-                            <li key={label} style={{ "--i": i } as React.CSSProperties}>
-                              <svg viewBox="0 0 16 16">
-                                <path d="M8 1.5 2.75 3.5v4c0 3.2 2.2 5.6 5.25 7 3.05-1.4 5.25-3.8 5.25-7v-4L8 1.5Z" fill="currentColor" opacity=".2" />
-                                <path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                              {label}
-                            </li>
-                          ),
-                        )}
-                      </ul>
-                    </div>
-                    <figcaption className="sr-only">Illustration of a TERVORI business check</figcaption>
-                  </figure>
+                  <a
+                    className="product-visual"
+                    href="https://www.tervori.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open the TERVORI home page"
+                  >
+                    <span className="product-shot">
+                      <span className="product-shot-bar" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                        <span>tervori.com</span>
+                      </span>
+                      <img
+                        className="product-shot-world"
+                        src="/products/tervori-world.webp"
+                        width={1422}
+                        height={941}
+                        alt=""
+                        loading="lazy"
+                      />
+                      <img
+                        className="product-shot-logo"
+                        src="/products/tervori-logo.webp"
+                        width={1100}
+                        height={299}
+                        alt="TERVORI home page"
+                        loading="lazy"
+                      />
+                    </span>
+                  </a>
                 </article>
               </Tilt>
 
@@ -273,7 +283,7 @@ export default function Home() {
             </div>
             <div data-reveal style={{ "--d": "200ms" } as React.CSSProperties}>
               <Magnetic href={`mailto:${site.email}`} className="button button-primary button-lg">
-                Write to us
+                Open your email app
                 <Arrow />
               </Magnetic>
             </div>

@@ -832,7 +832,6 @@ main,
   border: 1px solid rgba(244, 238, 230, 0.14);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
   transition: transform 0.6s var(--ease-out);
 }
 .product-meta {
@@ -879,7 +878,6 @@ main,
 }
 .product-visual {
   margin: 44px 0 0;
-  transform: translateZ(40px);
 }
 .mock {
   padding: 18px;
@@ -1098,13 +1096,41 @@ main,
   max-width: 100%;
 }
 .copy-email-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: clamp(16px, 2.2vw, 22px);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 238, 230, 0.35);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
   overflow-wrap: anywhere;
+  transition: color 0.25s, text-decoration-color 0.25s;
 }
 .copy-email-address:hover {
   color: var(--rose);
+  text-decoration-color: currentColor;
+}
+.copy-email-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--crimson);
+}
+.copy-email-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.copy-email-wrap .copy-email {
+  margin-bottom: 12px;
+}
+.copy-email-hint {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(244, 238, 230, 0.6);
 }
 .copy-email-button {
   margin-left: 8px;
@@ -1344,4 +1370,66 @@ main,
 }
 .hero-mark.gl .hero-mark-hint {
   opacity: 1;
+}
+
+/* ---------- TERVORI home page picture ---------- */
+
+.product-visual {
+  display: block;
+  margin: 44px 0 0;
+  border-radius: 16px;
+  text-decoration: none;
+}
+.product-shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(244, 238, 230, 0.16);
+  background: #07070a;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.product-shot-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: linear-gradient(rgba(7, 7, 10, 0.85), rgba(7, 7, 10, 0));
+}
+.product-shot-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(244, 238, 230, 0.25);
+}
+.product-shot-bar span {
+  margin-left: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(244, 238, 230, 0.1);
+  font-size: 12px;
+  color: rgba(244, 238, 230, 0.75);
+}
+.product-shot-world {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1422 / 941;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.product-shot-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.7));
+}
+.product-visual:hover .product-shot-world {
+  transform: scale(1.05);
 }

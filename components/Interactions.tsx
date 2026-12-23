@@ -140,16 +140,24 @@ export function CopyEmail({ email }: { readonly email: string }) {
     }
   };
   return (
-    <div className="copy-email">
-      <a className="copy-email-address" href={`mailto:${email}`}>
-        {email}
-      </a>
-      <button type="button" className="copy-email-button" onClick={copy} aria-describedby="copy-status">
-        {copied ? "Copied" : "Copy"}
-      </button>
-      <span id="copy-status" className="sr-only" aria-live="polite">
-        {copied ? "Email address copied" : ""}
-      </span>
+    <div className="copy-email-wrap">
+      <div className="copy-email">
+        <a className="copy-email-address" href={`mailto:${email}`} title="Open in your email app">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="copy-email-icon">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>{email}</span>
+          <span className="sr-only"> (opens your email app)</span>
+        </a>
+        <button type="button" className="copy-email-button" onClick={copy} aria-describedby="copy-status">
+          {copied ? "Copied" : "Copy"}
+        </button>
+        <span id="copy-status" className="sr-only" aria-live="polite">
+          {copied ? "Email address copied" : ""}
+        </span>
+      </div>
+      <p className="copy-email-hint">Tap the address to write to us from your email app, or copy it.</p>
     </div>
   );
 }
