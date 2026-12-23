@@ -186,7 +186,7 @@ export default function Home() {
                 />
                 <div className="tervori-card-body">
                   <p className="tervori-card-kicker">
-                    <span className="pill">Live</span> Our first product
+                    <span className="pill">Live</span>
                   </p>
                   <h3 id="tervori-title" className="tervori-card-logo">
                     <img src="/products/tervori-logo.webp" width={1100} height={299} alt="TERVORI" />
