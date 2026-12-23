@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
 /**
  * The JAOCA mark as a lacquered 3D object, for the hero.
  * - The three pieces (J, A, keystone) fly in and lock together on load.
- * - The light and the mark follow the pointer; dragging turns it, and it springs back.
- * - Hovering a piece lifts it toward you; the keystone glows.
- * - It only draws while something is moving, and stops when off screen.
+ * - Then it turns slowly on its own, like a display piece; the light follows the pointer.
+ * - It is not interactive: nothing to drag or click.
+ * - It stops drawing when it is off screen.
  * With no WebGL, the flat SVG logo underneath stays visible. With reduced motion,
  * it appears assembled and does not follow the pointer.
  */
@@ -106,7 +106,6 @@ export function Mark3D() {
 
       const meshes = {} as Record<Piece, InstanceType<typeof THREE.Mesh>>;
       const state = {} as Record<Piece, number[]>;
-      const lift: Record<Piece, number> = { j: 0, l: 0, r: 0, e: 0 };
       for (const k of PIECES) {
         const g = new THREE.ExtrudeGeometry(toShape(OUTLINE[k]), {
           depth: 0.62,
@@ -140,12 +139,13 @@ export function Mark3D() {
       lamp.shadow.camera.far = 32;
       scene.add(lamp, lamp.target);
 
-      const want = { x: -0.35, y: 0.35, spinX: 0, spinY: 0, hot: "" as Piece | "" };
-      const now = { x: -0.35, y: 0.35, spinX: 0, spinY: 0, glow: 0 };
+      const want = { x: -0.35, y: 0.35 };
+      const now = { x: -0.35, y: 0.35, glow: 0 };
       let running = false;
       let visible = true;
       let last = 0;
       let born = 0;
+      let turn = 0;
 
       const size = () => {
         const w = stage.clientWidth;
@@ -176,20 +176,21 @@ export function Mark3D() {
           const v = state[name];
           const target = [HOME[name][0], HOME[name][1], REST_Z[name], 0, 0, 0];
           for (let n = 0; n < 6; n++) ease(v as unknown as Record<number, number>, n, target[n]);
-          ease(lift, name, want.hot === name || (want.hot && (want.hot === "l" || want.hot === "r") && (name === "l" || name === "r")) ? 0.7 : 0);
           const m = meshes[name];
-          m.position.set(v[0], v[1], v[2] + lift[name]);
+          m.position.set(v[0], v[1], v[2]);
           m.rotation.set(v[3], v[4], v[5]);
         }
-        for (const key of ["x", "y", "spinX", "spinY"] as const) ease(now, key, want[key]);
-        ease(now, "glow", want.hot === "e" ? 1.1 : 0.35);
-        mark.rotation.set(0.1 + now.y * -0.14 + now.spinX, -0.3 + now.x * 0.32 + now.spinY, 0);
+        for (const key of ["x", "y"] as const) ease(now, key, want[key]);
+        ease(now, "glow", 0.45);
+        // Once assembled, turn slowly: a full turn about every 14 seconds.
+        if (!calm.matches && time - born > 1600) turn += dt * 0.45;
+        mark.rotation.set(0.1 + now.y * -0.1, -0.3 + now.x * 0.18 + turn, 0);
         lamp.position.set(now.x * 9, 5 + now.y * 5, 12);
         lamp.target.position.copy(mark.position);
         scene.environmentRotation.set(now.y * 0.25, now.x * 0.9, 0);
         paint.e.emissiveIntensity = now.glow;
         renderer.render(scene, camera);
-        running = visible && moving > 0.002;
+        running = visible && (!calm.matches || moving > 0.002);
         if (running) requestAnimationFrame(frame);
       };
       const wake = () => {
@@ -200,58 +201,15 @@ export function Mark3D() {
         }
       };
 
-      // Pointing, hovering a piece, and dragging to turn the mark.
-      const ray = new THREE.Raycaster();
-      const at = new THREE.Vector2();
-      const hit = (e: PointerEvent): Piece | "" => {
-        const r = canvas.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return "";
-        at.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-        ray.setFromCamera(at, camera);
-        const h = ray.intersectObjects(mark.children)[0];
-        return h ? (h.object.userData.piece as Piece) : "";
-      };
-      let grab: { x: number; y: number } | null = null;
+      // The light (and a slight lean of the mark) follows the mouse.
       const onMove = (e: PointerEvent) => {
-        if (grab) {
-          want.spinY = (e.clientX - grab.x) * 0.009;
-          want.spinX = e.pointerType === "mouse" ? Math.max(-0.7, Math.min(0.7, (e.clientY - grab.y) * 0.006)) : 0;
-          wake();
-          return;
-        }
         if (e.pointerType !== "mouse" || calm.matches) return;
-        const piece = hit(e);
-        stage.classList.toggle("over", piece !== "");
-        if (want.hot !== piece) want.hot = piece;
         want.x = (e.clientX / window.innerWidth) * 2 - 1;
         want.y = 1 - (e.clientY / window.innerHeight) * 2;
         wake();
       };
-      const onDown = (e: PointerEvent) => {
-        if (e.button) return;
-        if (e.pointerType === "mouse") e.preventDefault();
-        grab = { x: e.clientX, y: e.clientY };
-        stage.setPointerCapture(e.pointerId);
-        stage.classList.add("held");
-      };
-      const onUp = () => {
-        if (!grab) return;
-        grab = null;
-        stage.classList.remove("held");
-        want.spinX = want.spinY = 0;
-        wake();
-      };
-      const onLeave = () => {
-        want.hot = "";
-        stage.classList.remove("over");
-        wake();
-      };
 
       window.addEventListener("pointermove", onMove, { passive: true });
-      stage.addEventListener("pointerdown", onDown);
-      stage.addEventListener("pointerup", onUp);
-      stage.addEventListener("pointercancel", onUp);
-      stage.addEventListener("pointerleave", onLeave);
       const resizer = new ResizeObserver(size);
       resizer.observe(stage);
       const seen = new IntersectionObserver(([entry]) => {
@@ -270,10 +228,6 @@ export function Mark3D() {
 
       cleanup = () => {
         window.removeEventListener("pointermove", onMove);
-        stage.removeEventListener("pointerdown", onDown);
-        stage.removeEventListener("pointerup", onUp);
-        stage.removeEventListener("pointercancel", onUp);
-        stage.removeEventListener("pointerleave", onLeave);
         canvas.removeEventListener("webglcontextlost", lost);
         resizer.disconnect();
         seen.disconnect();
