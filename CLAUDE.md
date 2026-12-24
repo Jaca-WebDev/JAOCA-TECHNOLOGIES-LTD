@@ -27,7 +27,7 @@ One page with smooth section navigation, plus a 404 page.
 - **Capabilities:** product design, web and mobile engineering, platforms, operations. Write it as a product studio, not an agency for hire.
 - **Products:** TERVORI first, then "more in development". Don't invent other products.
 - **Approach / values**, and a short company section.
-- **Contact:** charlesagujesse@gmail.com (the owner chose this on 2026-12-23). Keep the email in one constant so it's easy to change.
+- **Contact:** jesse@jaocatech.com (the owner chose this on 2026-12-23). Keep the email in one constant so it's easy to change.
 - **Footer:** © 2026 JAOCA TECHNOLOGIES LTD.
 
 ### Never
